@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "string",
+      "minLength": 1,
+      "default": "100%",
+      "description": "CSS width of the module"
+    },
+    "height": {
+      "type": "string",
+      "minLength": 1,
+      "default": "100%",
+      "description": "CSS height of the module"
+    },
+    "verbose": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable verbose module logging"
+    },
+    "autostart": {
+      "type": "boolean",
+      "default": true,
+      "description": "Start displaying images after the first scan"
+    },
+    "imageLife": {
+      "type": "integer",
+      "minimum": 30000,
+      "default": 60000,
+      "description": "Display duration per image in milliseconds; values are clamped to at least 30000"
+    },
+    "directory": {
+      "type": "string",
+      "default": "",
+      "description": "Dropbox directory to scan recursively; an empty string scans the accessible root"
+    },
+    "fileExtensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": [
+        "jpg",
+        "jpeg",
+        "png",
+        "gif",
+        "bmp",
+        "webp",
+        "apng",
+        "svg",
+        "avif",
+        "tiff",
+        "jtif",
+        "pjpeg",
+        "pjp"
+      ],
+      "description": "Allowed filename extensions without leading dots"
+    },
+    "fileNames": {
+      "description": "String, regular expression, or array of strings and regular expressions used to filter filenames",
+      "default": []
+    },
+    "fileSizeMinMax": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "default": [10000, 10000000],
+      "description": "Inclusive minimum and maximum file sizes in bytes"
+    },
+    "serverModifiedTimeMinMax": {
+      "$ref": "#/$defs/timeRange"
+    },
+    "clientModifiedTimeMinMax": {
+      "$ref": "#/$defs/timeRange"
+    },
+    "sort": {
+      "description": "Sort mode or a custom comparator function receiving two Dropbox items",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "last_modified_time",
+            "random",
+            "filenameASC",
+            "filenameDESC",
+            "serverTimeASC",
+            "serverTimeDESC",
+            "clientTimeASC",
+            "clientTimeDESC"
+          ]
+        }
+      ]
+    },
+    "objectFit": {
+      "type": "string",
+      "enum": ["auto", "cover", "contain", "fill", "none", "scale-down"],
+      "default": "auto",
+      "description": "CSS object-fit mode; auto selects cover or contain from the image and container dimensions"
+    },
+    "fillBackground": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use a blurred or scaled copy of the image to fill unused contain space"
+    },
+    "rescanLoop": {
+      "type": "boolean",
+      "default": true,
+      "description": "Rescan Dropbox and continue when the image list is exhausted"
+    },
+    "hideOnFinish": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the module after the final image lifetime"
+    },
+    "maxImages": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3000,
+      "description": "Maximum number of filtered images retained in one scan"
+    },
+    "datetimeFormat": {
+      "type": "object",
+      "default": {
+        "dateStyle": "short",
+        "timeStyle": "short"
+      },
+      "description": "Intl.DateTimeFormat options used for the default information overlay"
+    },
+    "locale": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Locale for date and reverse-geocoding display; null inherits MagicMirror configuration"
+    },
+    "reverseGeocoding": {
+      "type": "boolean",
+      "default": true,
+      "description": "Resolve photo coordinates through LocationIQ when credentials are available"
+    },
+    "showInformation": {
+      "description": "False to hide information, or a callback receiving location, item, exif, and options and returning HTML"
+    },
+    "callback": {
+      "description": "Callback receiving the event name and payload for scanned, served, paused, resumed, reset, and failure events"
+    },
+    "thumbnail": {
+      "oneOf": [
+        {
+          "const": false
+        },
+        {
+          "type": "string",
+          "enum": [
+            "32x32",
+            "64x64",
+            "128x128",
+            "256x256",
+            "480x320",
+            "640x480",
+            "960x640",
+            "1024x768",
+            "2048x1536"
+          ]
+        }
+      ],
+      "default": "2048x1536",
+      "description": "Dropbox thumbnail size; false downloads the original file"
+    }
+  },
+  "$defs": {
+    "timeRange": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": ["1980-01-01", "2100-12-31"],
+      "description": "Inclusive modified-time range as two JavaScript date strings"
+    }
+  }
+}
