@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.2.0](https://github.com/MMRIZE/MMM-DropboxPictures/compare/v3.1.2...v3.2.0) (2026-12-09)
+
+### Added
+
+* **config:** add module config schema ([d22c5b7](https://github.com/MMRIZE/MMM-DropboxPictures/commit/d22c5b7e3c925d4222068fcfb5814a08df8f7482))
+
+### Fixed
+
+* **tests:** ensure npm ci runs before linting and unit tests ([21db0f9](https://github.com/MMRIZE/MMM-DropboxPictures/commit/21db0f919cc34e9b224e32d417ed0acc749283c7))
+
+### Chores
+
+* switch LICENSE file to markdown ([5f4c929](https://github.com/MMRIZE/MMM-DropboxPictures/commit/5f4c9294ddc5008cb54281d9a8b83c94cd9b0567))
+* update devDependencies ([5a02695](https://github.com/MMRIZE/MMM-DropboxPictures/commit/5a02695fc683117055d86be160a99582f46cb2f8))
+* update GitHub Actions ([368a925](https://github.com/MMRIZE/MMM-DropboxPictures/commit/368a9256dffb6bfb21b6043e7d1d0c2a53bbb6ea))
+
+### Code Refactoring
+
+* remove unused variables ([ae610bf](https://github.com/MMRIZE/MMM-DropboxPictures/commit/ae610bf9ef5ecdc3aa95e5c541926e536946e7f0))
+
 ## [3.1.2](https://github.com/MMRIZE/MMM-DropboxPictures/compare/v3.1.1...v3.1.2) (2026-06-28)
 
 
