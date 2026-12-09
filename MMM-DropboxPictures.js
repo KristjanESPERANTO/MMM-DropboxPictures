@@ -38,7 +38,7 @@ Module.register("MMM-DropboxPictures", {
     reverseGeocoding: true,
     showInformation: ({ location, item, exif, options }) => {
       const createdAt = new Date(item?.media_info?.metadata?.time_taken ?? exif?.DateTimeOriginal ?? exif?.DateTime ?? exif?.CreateDate ?? item?.server_modified ?? item?.client_modified)
-      const date = new Intl.DateTimeFormat(options.locale, options.datetimeFormat).formatToParts(createdAt).reduce((prev, cur, curIndex, arr) => {
+      const date = new Intl.DateTimeFormat(options.locale, options.datetimeFormat).formatToParts(createdAt).reduce((prev, cur, curIndex) => {
         prev = prev + `<span class="timeParts ${cur.type} seq_${curIndex} ${cur.source}">${cur.value}</span>`
         return prev
       }, '')
@@ -107,7 +107,7 @@ Module.register("MMM-DropboxPictures", {
     this.sendSocketNotification('SCAN', this.images.getOptions())
   },
 
-  notificationReceived: function(noti, payload, sender) {
+  notificationReceived: function(noti, payload) {
     switch (noti) {
       case 'DBXP_SCAN':
         this.log(`[DBXP] External request to scan. Current serving is finished.`)
@@ -206,12 +206,12 @@ Module.register("MMM-DropboxPictures", {
 
   updateView: function () {
     if (!this.images.servable()) return
-    if (this.hidden) this.show('DBXP', () => { 
+    if (this.hidden) this.show('DBXP', () => {
       this.log('[DBXP] Revealed.')
     }, { lockstring: 'DBXP_' + this.identifier })
     const options = this.images.getOptions()
     this.timer.stop()
-    const r = this.replaceImage()
+    this.replaceImage()
     if (this.images.getLength() <= 1) {
       this.log('[DBXP] No image to request the next.')
       return
